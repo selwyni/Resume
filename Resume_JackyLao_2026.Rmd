@@ -1,0 +1,74 @@
+---
+name: Jacky
+surname: Lao
+position: "Head of Ecosystem Analytics"
+address: "Los Gatos, CA"
+phone: 949-677-2165
+email: "jacky.lao116@gmail.com"
+linkedin: jackylao
+date: "`r format(Sys.time(), '%B %Y')`"
+fontsize: 10pt
+geometry: top=1in, bottom=1in, left=1in, right=1in
+output:
+  vitae::moderncv:
+    theme: classic
+    keep_tex: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(vitae)
+library(tibble)
+
+```
+
+# Work Experience 
+
+```{r Work}
+tribble(~Position, ~Year, ~Institution, ~Description,
+        "Head of Ecosystem Analytics", "2024-Present", "Lightspark Group, Inc.",
+        c("Defined the company's partner integration roadmap to support the B2C payments product",
+          "Designed the company's pricing model and unit economics framework used in all sales motions",
+          "Built an AI-powered competitive intelligence pipeline to guide company strategy"),
+        "Staff Data Scientist", "2024", "Meta - FB App Ecosystems",
+        c("Implemented a network effects estimator for holdout experiment review and product-level goaling",
+          "Implemented multiple testing correction to improve launch decision accuracy across FB App",
+         "Created a new class of north star metrics to measure and recover the health of the social graph"),
+        "Senior Data Scientist", "2021-2024", "Meta - FB App Ecosystems",
+        c("Analyzed evidence of a brand tax with executives, informing the 2021 Meta rebrand",
+          "Defined the practice of competitive analysis, highlighting the strategic importance of short form video",
+          "Implemented variance reduction techniques to reduce experiment runtime by ~2 days",
+          "Created 2 Analytics Camp classes on experimentation and mathematical modeling; mentored 4 data scientists to promotion"),
+        "Data Scientist", "2020-2021", "Meta - FB App Ecosystems",
+        c("Redefined app-level goal metrics to be narrower and more reflective of valuable engagement",
+          "Collaborated with UX Research and Engineering to design and run the first session-level survey",
+          "Built the first product-level goal metrics that were aligned with user sentiment"),
+        "Junior Data Scientist", "2019-2020", "Facebook - FB App Ecosystems",
+        c("Investigated logging and data quality issues for an app-level goal metric",
+          "Developed meta-analysis best practices for FB App"),
+        # "Data Science Intern", "2018", "Facebook - Core Sharing Growth",
+        # c("Developed data-driven recommendations for navigational changes to FB Stories"),
+        # "Research Intern", "2017", "Sandia National Laboratories",
+        # c("Combined unsupervised learning techniques with transitional MCMC algorithm for improved performance in high-dimensional, multimodal contexts")
+        ) %>%
+  detailed_entries(Position, Year, Institution, why = Description)
+```
+
+
+# Education
+
+```{r Education}
+tribble(
+  ~ Degree, ~ Year, ~ Institution,
+  "B.S Materials Science and Engineering, Statistics and Machine Learning", "2019", "Carnegie Mellon University"
+) %>% 
+  detailed_entries(Degree, Year, Institution)
+```
+
+# Selected Publications and Papers
+
+```{r Papers}
+bibliography_entries("citations.bib") %>%
+  arrange(desc(issued))
+```
+
